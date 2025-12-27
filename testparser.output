@@ -1,0 +1,2001 @@
+Terminals unused in grammar
+
+    ERROR_TOKEN
+    SELF_TOKEN
+    ISA_TOKEN
+    CONSTRUCT_TOKEN
+    PRIVATE_TOKEN
+    THEN_TOKEN
+    PUBLIC_TOKEN
+    LOCAL_TOKEN
+    IMPLEMENT_TOKEN
+    VOID_TOKEN
+    ATTRIBUTE_TOKEN
+    ARROW
+    LBRACKET
+    RBRACKET
+    DOT
+    COLON
+
+
+Grammar
+
+    0 $accept: program $end
+
+    1 program: program_elements
+    2        | ε
+
+    3 program_elements: program_element
+    4                 | program_element program_elements
+
+    5 program_element: class_def
+    6                | statement
+
+    7 class_def: CLASS_TOKEN IDENTIFIER LBRACE class_body RBRACE
+
+    8 class_body: ε
+    9           | class_member class_body
+
+   10 class_member: attribute_declaration SEMICOLON
+   11             | method_definition
+
+   12 attribute_declaration: INTEGER_TOKEN IDENTIFIER
+   13                      | FLOAT_TOKEN IDENTIFIER
+   14                      | STRING_TOKEN IDENTIFIER
+
+   15 method_definition: FUNC_TOKEN IDENTIFIER LPAREN parameter_list RPAREN LBRACE statement_list RBRACE
+
+   16 parameter_list: ε
+   17               | parameter
+   18               | parameter COMMA parameter_list
+
+   19 parameter: INTEGER_TOKEN IDENTIFIER
+   20          | FLOAT_TOKEN IDENTIFIER
+   21          | STRING_TOKEN IDENTIFIER
+
+   22 statement_list: ε
+   23               | statement statement_list
+
+   24 statement: declaration_statement
+   25          | assignment_statement
+   26          | if_statement
+   27          | while_statement
+   28          | read_statement
+   29          | write_statement
+   30          | return_statement
+   31          | expression_statement
+   32          | empty_statement
+   33          | error SEMICOLON
+
+   34 declaration_statement: declaration SEMICOLON
+
+   35 assignment_statement: IDENTIFIER ASSIGN_OP expression SEMICOLON
+
+   36 if_statement: IF_TOKEN LPAREN expression RPAREN LBRACE statement_list RBRACE
+   37             | IF_TOKEN LPAREN expression RPAREN LBRACE statement_list RBRACE ELSE_TOKEN LBRACE statement_list RBRACE
+
+   38 while_statement: WHILE_TOKEN LPAREN expression RPAREN LBRACE statement_list RBRACE
+
+   39 read_statement: READ_TOKEN LPAREN IDENTIFIER RPAREN SEMICOLON
+
+   40 write_statement: WRITE_TOKEN LPAREN expression RPAREN SEMICOLON
+
+   41 return_statement: RETURN_TOKEN expression SEMICOLON
+   42                 | RETURN_TOKEN SEMICOLON
+
+   43 expression_statement: expression SEMICOLON
+
+   44 empty_statement: SEMICOLON
+
+   45 declaration: INTEGER_TOKEN IDENTIFIER
+   46            | INTEGER_TOKEN IDENTIFIER ASSIGN_OP expression
+   47            | FLOAT_TOKEN IDENTIFIER
+   48            | FLOAT_TOKEN IDENTIFIER ASSIGN_OP expression
+   49            | STRING_TOKEN IDENTIFIER
+   50            | STRING_TOKEN IDENTIFIER ASSIGN_OP expression
+
+   51 expression: logical_or_expr
+
+   52 logical_or_expr: logical_and_expr
+   53                | logical_or_expr OR_TOKEN logical_and_expr
+
+   54 logical_and_expr: relational_expr
+   55                 | logical_and_expr AND_TOKEN relational_expr
+
+   56 relational_expr: additive_expr
+   57                | relational_expr relop additive_expr
+
+   58 relop: EQ_OP
+   59      | NE_OP
+   60      | LE_OP
+   61      | GE_OP
+   62      | LT_OP
+   63      | GT_OP
+
+   64 additive_expr: multiplicative_expr
+   65              | additive_expr addop multiplicative_expr
+
+   66 addop: PLUS_OP
+   67      | MINUS_OP
+
+   68 multiplicative_expr: unary_expr
+   69                    | multiplicative_expr mulop unary_expr
+
+   70 mulop: MUL_OP
+   71      | DIV_OP
+
+   72 unary_expr: postfix_expr
+   73           | MINUS_OP unary_expr
+   74           | PLUS_OP unary_expr
+   75           | NOT_TOKEN unary_expr
+
+   76 postfix_expr: primary_expr
+
+   77 primary_expr: INTEGER_CONSTANT
+   78             | FLOATING_POINT_CONSTANT
+   79             | STRING_CONSTANT
+   80             | IDENTIFIER
+   81             | LPAREN expression RPAREN
+
+
+Terminals, with rules where they appear
+
+    $end (0) 0
+    error (256) 33
+    ERROR_TOKEN (258)
+    INTEGER_CONSTANT <iValue> (259) 77
+    FLOATING_POINT_CONSTANT <fValue> (260) 78
+    IDENTIFIER <sValue> (261) 7 12 13 14 15 19 20 21 35 39 45 46 47 48 49 50 80
+    STRING_TOKEN (262) 14 21 49 50
+    STRING_CONSTANT <sValue> (263) 79
+    ELSE_TOKEN (264) 37
+    INTEGER_TOKEN (265) 12 19 45 46
+    SELF_TOKEN (266)
+    FLOAT_TOKEN (267) 13 20 47 48
+    ISA_TOKEN (268)
+    CONSTRUCT_TOKEN (269)
+    FUNC_TOKEN (270) 15
+    PRIVATE_TOKEN (271)
+    THEN_TOKEN (272)
+    IF_TOKEN (273) 36 37
+    PUBLIC_TOKEN (274)
+    LOCAL_TOKEN (275)
+    IMPLEMENT_TOKEN (276)
+    READ_TOKEN (277) 39
+    VOID_TOKEN (278)
+    AND_TOKEN (279) 55
+    CLASS_TOKEN (280) 7
+    OR_TOKEN (281) 53
+    RETURN_TOKEN (282) 41 42
+    WHILE_TOKEN (283) 38
+    ATTRIBUTE_TOKEN (284)
+    WRITE_TOKEN (285) 40
+    NOT_TOKEN (286) 75
+    ASSIGN_OP (287) 35 46 48 50
+    EQ_OP (288) 58
+    NE_OP (289) 59
+    LE_OP (290) 60
+    GE_OP (291) 61
+    ARROW (292)
+    PLUS_OP (293) 66 74
+    MINUS_OP (294) 67 73
+    MUL_OP (295) 70
+    DIV_OP (296) 71
+    LPAREN (297) 15 36 37 38 39 40 81
+    RPAREN (298) 15 36 37 38 39 40 81
+    LBRACE (299) 7 15 36 37 38
+    RBRACE (300) 7 15 36 37 38
+    LBRACKET (301)
+    RBRACKET (302)
+    SEMICOLON (303) 10 33 34 35 39 40 41 42 43 44
+    COMMA (304) 18
+    DOT (305)
+    COLON (306)
+    LT_OP (307) 62
+    GT_OP (308) 63
+
+
+Nonterminals, with rules where they appear
+
+    $accept (54)
+        on left: 0
+    program <node> (55)
+        on left: 1 2
+        on right: 0
+    program_elements <node> (56)
+        on left: 3 4
+        on right: 1 4
+    program_element <node> (57)
+        on left: 5 6
+        on right: 3 4
+    class_def <node> (58)
+        on left: 7
+        on right: 5
+    class_body <node> (59)
+        on left: 8 9
+        on right: 7 9
+    class_member <node> (60)
+        on left: 10 11
+        on right: 9
+    attribute_declaration <node> (61)
+        on left: 12 13 14
+        on right: 10
+    method_definition <node> (62)
+        on left: 15
+        on right: 11
+    parameter_list <node> (63)
+        on left: 16 17 18
+        on right: 15 18
+    parameter <node> (64)
+        on left: 19 20 21
+        on right: 17 18
+    statement_list <node> (65)
+        on left: 22 23
+        on right: 15 23 36 37 38
+    statement <node> (66)
+        on left: 24 25 26 27 28 29 30 31 32 33
+        on right: 6 23
+    declaration_statement <node> (67)
+        on left: 34
+        on right: 24
+    assignment_statement <node> (68)
+        on left: 35
+        on right: 25
+    if_statement <node> (69)
+        on left: 36 37
+        on right: 26
+    while_statement <node> (70)
+        on left: 38
+        on right: 27
+    read_statement <node> (71)
+        on left: 39
+        on right: 28
+    write_statement <node> (72)
+        on left: 40
+        on right: 29
+    return_statement <node> (73)
+        on left: 41 42
+        on right: 30
+    expression_statement <node> (74)
+        on left: 43
+        on right: 31
+    empty_statement <node> (75)
+        on left: 44
+        on right: 32
+    declaration <node> (76)
+        on left: 45 46 47 48 49 50
+        on right: 34
+    expression <node> (77)
+        on left: 51
+        on right: 35 36 37 38 40 41 43 46 48 50 81
+    logical_or_expr <node> (78)
+        on left: 52 53
+        on right: 51 53
+    logical_and_expr <node> (79)
+        on left: 54 55
+        on right: 52 53 55
+    relational_expr <node> (80)
+        on left: 56 57
+        on right: 54 55 57
+    relop <opType> (81)
+        on left: 58 59 60 61 62 63
+        on right: 57
+    additive_expr <node> (82)
+        on left: 64 65
+        on right: 56 57 65
+    addop <opType> (83)
+        on left: 66 67
+        on right: 65
+    multiplicative_expr <node> (84)
+        on left: 68 69
+        on right: 64 65 69
+    mulop <opType> (85)
+        on left: 70 71
+        on right: 69
+    unary_expr <node> (86)
+        on left: 72 73 74 75
+        on right: 68 69 73 74 75
+    postfix_expr <node> (87)
+        on left: 76
+        on right: 72
+    primary_expr <node> (88)
+        on left: 77 78 79 80 81
+        on right: 76
+
+
+State 0
+
+    0 $accept: • program $end
+
+    error                    shift, and go to state 1
+    INTEGER_CONSTANT         shift, and go to state 2
+    FLOATING_POINT_CONSTANT  shift, and go to state 3
+    IDENTIFIER               shift, and go to state 4
+    STRING_TOKEN             shift, and go to state 5
+    STRING_CONSTANT          shift, and go to state 6
+    INTEGER_TOKEN            shift, and go to state 7
+    FLOAT_TOKEN              shift, and go to state 8
+    IF_TOKEN                 shift, and go to state 9
+    READ_TOKEN               shift, and go to state 10
+    CLASS_TOKEN              shift, and go to state 11
+    RETURN_TOKEN             shift, and go to state 12
+    WHILE_TOKEN              shift, and go to state 13
+    WRITE_TOKEN              shift, and go to state 14
+    NOT_TOKEN                shift, and go to state 15
+    PLUS_OP                  shift, and go to state 16
+    MINUS_OP                 shift, and go to state 17
+    LPAREN                   shift, and go to state 18
+    SEMICOLON                shift, and go to state 19
+
+    $end  reduce using rule 2 (program)
+
+    program                go to state 20
+    program_elements       go to state 21
+    program_element        go to state 22
+    class_def              go to state 23
+    statement              go to state 24
+    declaration_statement  go to state 25
+    assignment_statement   go to state 26
+    if_statement           go to state 27
+    while_statement        go to state 28
+    read_statement         go to state 29
+    write_statement        go to state 30
+    return_statement       go to state 31
+    expression_statement   go to state 32
+    empty_statement        go to state 33
+    declaration            go to state 34
+    expression             go to state 35
+    logical_or_expr        go to state 36
+    logical_and_expr       go to state 37
+    relational_expr        go to state 38
+    additive_expr          go to state 39
+    multiplicative_expr    go to state 40
+    unary_expr             go to state 41
+    postfix_expr           go to state 42
+    primary_expr           go to state 43
+
+
+State 1
+
+   33 statement: error • SEMICOLON
+
+    SEMICOLON  shift, and go to state 44
+
+
+State 2
+
+   77 primary_expr: INTEGER_CONSTANT •
+
+    $default  reduce using rule 77 (primary_expr)
+
+
+State 3
+
+   78 primary_expr: FLOATING_POINT_CONSTANT •
+
+    $default  reduce using rule 78 (primary_expr)
+
+
+State 4
+
+   35 assignment_statement: IDENTIFIER • ASSIGN_OP expression SEMICOLON
+   80 primary_expr: IDENTIFIER •
+
+    ASSIGN_OP  shift, and go to state 45
+
+    $default  reduce using rule 80 (primary_expr)
+
+
+State 5
+
+   49 declaration: STRING_TOKEN • IDENTIFIER
+   50            | STRING_TOKEN • IDENTIFIER ASSIGN_OP expression
+
+    IDENTIFIER  shift, and go to state 46
+
+
+State 6
+
+   79 primary_expr: STRING_CONSTANT •
+
+    $default  reduce using rule 79 (primary_expr)
+
+
+State 7
+
+   45 declaration: INTEGER_TOKEN • IDENTIFIER
+   46            | INTEGER_TOKEN • IDENTIFIER ASSIGN_OP expression
+
+    IDENTIFIER  shift, and go to state 47
+
+
+State 8
+
+   47 declaration: FLOAT_TOKEN • IDENTIFIER
+   48            | FLOAT_TOKEN • IDENTIFIER ASSIGN_OP expression
+
+    IDENTIFIER  shift, and go to state 48
+
+
+State 9
+
+   36 if_statement: IF_TOKEN • LPAREN expression RPAREN LBRACE statement_list RBRACE
+   37             | IF_TOKEN • LPAREN expression RPAREN LBRACE statement_list RBRACE ELSE_TOKEN LBRACE statement_list RBRACE
+
+    LPAREN  shift, and go to state 49
+
+
+State 10
+
+   39 read_statement: READ_TOKEN • LPAREN IDENTIFIER RPAREN SEMICOLON
+
+    LPAREN  shift, and go to state 50
+
+
+State 11
+
+    7 class_def: CLASS_TOKEN • IDENTIFIER LBRACE class_body RBRACE
+
+    IDENTIFIER  shift, and go to state 51
+
+
+State 12
+
+   41 return_statement: RETURN_TOKEN • expression SEMICOLON
+   42                 | RETURN_TOKEN • SEMICOLON
+
+    INTEGER_CONSTANT         shift, and go to state 2
+    FLOATING_POINT_CONSTANT  shift, and go to state 3
+    IDENTIFIER               shift, and go to state 52
+    STRING_CONSTANT          shift, and go to state 6
+    NOT_TOKEN                shift, and go to state 15
+    PLUS_OP                  shift, and go to state 16
+    MINUS_OP                 shift, and go to state 17
+    LPAREN                   shift, and go to state 18
+    SEMICOLON                shift, and go to state 53
+
+    expression           go to state 54
+    logical_or_expr      go to state 36
+    logical_and_expr     go to state 37
+    relational_expr      go to state 38
+    additive_expr        go to state 39
+    multiplicative_expr  go to state 40
+    unary_expr           go to state 41
+    postfix_expr         go to state 42
+    primary_expr         go to state 43
+
+
+State 13
+
+   38 while_statement: WHILE_TOKEN • LPAREN expression RPAREN LBRACE statement_list RBRACE
+
+    LPAREN  shift, and go to state 55
+
+
+State 14
+
+   40 write_statement: WRITE_TOKEN • LPAREN expression RPAREN SEMICOLON
+
+    LPAREN  shift, and go to state 56
+
+
+State 15
+
+   75 unary_expr: NOT_TOKEN • unary_expr
+
+    INTEGER_CONSTANT         shift, and go to state 2
+    FLOATING_POINT_CONSTANT  shift, and go to state 3
+    IDENTIFIER               shift, and go to state 52
+    STRING_CONSTANT          shift, and go to state 6
+    NOT_TOKEN                shift, and go to state 15
+    PLUS_OP                  shift, and go to state 16
+    MINUS_OP                 shift, and go to state 17
+    LPAREN                   shift, and go to state 18
+
+    unary_expr    go to state 57
+    postfix_expr  go to state 42
+    primary_expr  go to state 43
+
+
+State 16
+
+   74 unary_expr: PLUS_OP • unary_expr
+
+    INTEGER_CONSTANT         shift, and go to state 2
+    FLOATING_POINT_CONSTANT  shift, and go to state 3
+    IDENTIFIER               shift, and go to state 52
+    STRING_CONSTANT          shift, and go to state 6
+    NOT_TOKEN                shift, and go to state 15
+    PLUS_OP                  shift, and go to state 16
+    MINUS_OP                 shift, and go to state 17
+    LPAREN                   shift, and go to state 18
+
+    unary_expr    go to state 58
+    postfix_expr  go to state 42
+    primary_expr  go to state 43
+
+
+State 17
+
+   73 unary_expr: MINUS_OP • unary_expr
+
+    INTEGER_CONSTANT         shift, and go to state 2
+    FLOATING_POINT_CONSTANT  shift, and go to state 3
+    IDENTIFIER               shift, and go to state 52
+    STRING_CONSTANT          shift, and go to state 6
+    NOT_TOKEN                shift, and go to state 15
+    PLUS_OP                  shift, and go to state 16
+    MINUS_OP                 shift, and go to state 17
+    LPAREN                   shift, and go to state 18
+
+    unary_expr    go to state 59
+    postfix_expr  go to state 42
+    primary_expr  go to state 43
+
+
+State 18
+
+   81 primary_expr: LPAREN • expression RPAREN
+
+    INTEGER_CONSTANT         shift, and go to state 2
+    FLOATING_POINT_CONSTANT  shift, and go to state 3
+    IDENTIFIER               shift, and go to state 52
+    STRING_CONSTANT          shift, and go to state 6
+    NOT_TOKEN                shift, and go to state 15
+    PLUS_OP                  shift, and go to state 16
+    MINUS_OP                 shift, and go to state 17
+    LPAREN                   shift, and go to state 18
+
+    expression           go to state 60
+    logical_or_expr      go to state 36
+    logical_and_expr     go to state 37
+    relational_expr      go to state 38
+    additive_expr        go to state 39
+    multiplicative_expr  go to state 40
+    unary_expr           go to state 41
+    postfix_expr         go to state 42
+    primary_expr         go to state 43
+
+
+State 19
+
+   44 empty_statement: SEMICOLON •
+
+    $default  reduce using rule 44 (empty_statement)
+
+
+State 20
+
+    0 $accept: program • $end
+
+    $end  shift, and go to state 61
+
+
+State 21
+
+    1 program: program_elements •
+
+    $default  reduce using rule 1 (program)
+
+
+State 22
+
+    3 program_elements: program_element •
+    4                 | program_element • program_elements
+
+    error                    shift, and go to state 1
+    INTEGER_CONSTANT         shift, and go to state 2
+    FLOATING_POINT_CONSTANT  shift, and go to state 3
+    IDENTIFIER               shift, and go to state 4
+    STRING_TOKEN             shift, and go to state 5
+    STRING_CONSTANT          shift, and go to state 6
+    INTEGER_TOKEN            shift, and go to state 7
+    FLOAT_TOKEN              shift, and go to state 8
+    IF_TOKEN                 shift, and go to state 9
+    READ_TOKEN               shift, and go to state 10
+    CLASS_TOKEN              shift, and go to state 11
+    RETURN_TOKEN             shift, and go to state 12
+    WHILE_TOKEN              shift, and go to state 13
+    WRITE_TOKEN              shift, and go to state 14
+    NOT_TOKEN                shift, and go to state 15
+    PLUS_OP                  shift, and go to state 16
+    MINUS_OP                 shift, and go to state 17
+    LPAREN                   shift, and go to state 18
+    SEMICOLON                shift, and go to state 19
+
+    $end  reduce using rule 3 (program_elements)
+
+    program_elements       go to state 62
+    program_element        go to state 22
+    class_def              go to state 23
+    statement              go to state 24
+    declaration_statement  go to state 25
+    assignment_statement   go to state 26
+    if_statement           go to state 27
+    while_statement        go to state 28
+    read_statement         go to state 29
+    write_statement        go to state 30
+    return_statement       go to state 31
+    expression_statement   go to state 32
+    empty_statement        go to state 33
+    declaration            go to state 34
+    expression             go to state 35
+    logical_or_expr        go to state 36
+    logical_and_expr       go to state 37
+    relational_expr        go to state 38
+    additive_expr          go to state 39
+    multiplicative_expr    go to state 40
+    unary_expr             go to state 41
+    postfix_expr           go to state 42
+    primary_expr           go to state 43
+
+
+State 23
+
+    5 program_element: class_def •
+
+    $default  reduce using rule 5 (program_element)
+
+
+State 24
+
+    6 program_element: statement •
+
+    $default  reduce using rule 6 (program_element)
+
+
+State 25
+
+   24 statement: declaration_statement •
+
+    $default  reduce using rule 24 (statement)
+
+
+State 26
+
+   25 statement: assignment_statement •
+
+    $default  reduce using rule 25 (statement)
+
+
+State 27
+
+   26 statement: if_statement •
+
+    $default  reduce using rule 26 (statement)
+
+
+State 28
+
+   27 statement: while_statement •
+
+    $default  reduce using rule 27 (statement)
+
+
+State 29
+
+   28 statement: read_statement •
+
+    $default  reduce using rule 28 (statement)
+
+
+State 30
+
+   29 statement: write_statement •
+
+    $default  reduce using rule 29 (statement)
+
+
+State 31
+
+   30 statement: return_statement •
+
+    $default  reduce using rule 30 (statement)
+
+
+State 32
+
+   31 statement: expression_statement •
+
+    $default  reduce using rule 31 (statement)
+
+
+State 33
+
+   32 statement: empty_statement •
+
+    $default  reduce using rule 32 (statement)
+
+
+State 34
+
+   34 declaration_statement: declaration • SEMICOLON
+
+    SEMICOLON  shift, and go to state 63
+
+
+State 35
+
+   43 expression_statement: expression • SEMICOLON
+
+    SEMICOLON  shift, and go to state 64
+
+
+State 36
+
+   51 expression: logical_or_expr •
+   53 logical_or_expr: logical_or_expr • OR_TOKEN logical_and_expr
+
+    OR_TOKEN  shift, and go to state 65
+
+    $default  reduce using rule 51 (expression)
+
+
+State 37
+
+   52 logical_or_expr: logical_and_expr •
+   55 logical_and_expr: logical_and_expr • AND_TOKEN relational_expr
+
+    AND_TOKEN  shift, and go to state 66
+
+    $default  reduce using rule 52 (logical_or_expr)
+
+
+State 38
+
+   54 logical_and_expr: relational_expr •
+   57 relational_expr: relational_expr • relop additive_expr
+
+    EQ_OP  shift, and go to state 67
+    NE_OP  shift, and go to state 68
+    LE_OP  shift, and go to state 69
+    GE_OP  shift, and go to state 70
+    LT_OP  shift, and go to state 71
+    GT_OP  shift, and go to state 72
+
+    $default  reduce using rule 54 (logical_and_expr)
+
+    relop  go to state 73
+
+
+State 39
+
+   56 relational_expr: additive_expr •
+   65 additive_expr: additive_expr • addop multiplicative_expr
+
+    PLUS_OP   shift, and go to state 74
+    MINUS_OP  shift, and go to state 75
+
+    $default  reduce using rule 56 (relational_expr)
+
+    addop  go to state 76
+
+
+State 40
+
+   64 additive_expr: multiplicative_expr •
+   69 multiplicative_expr: multiplicative_expr • mulop unary_expr
+
+    MUL_OP  shift, and go to state 77
+    DIV_OP  shift, and go to state 78
+
+    $default  reduce using rule 64 (additive_expr)
+
+    mulop  go to state 79
+
+
+State 41
+
+   68 multiplicative_expr: unary_expr •
+
+    $default  reduce using rule 68 (multiplicative_expr)
+
+
+State 42
+
+   72 unary_expr: postfix_expr •
+
+    $default  reduce using rule 72 (unary_expr)
+
+
+State 43
+
+   76 postfix_expr: primary_expr •
+
+    $default  reduce using rule 76 (postfix_expr)
+
+
+State 44
+
+   33 statement: error SEMICOLON •
+
+    $default  reduce using rule 33 (statement)
+
+
+State 45
+
+   35 assignment_statement: IDENTIFIER ASSIGN_OP • expression SEMICOLON
+
+    INTEGER_CONSTANT         shift, and go to state 2
+    FLOATING_POINT_CONSTANT  shift, and go to state 3
+    IDENTIFIER               shift, and go to state 52
+    STRING_CONSTANT          shift, and go to state 6
+    NOT_TOKEN                shift, and go to state 15
+    PLUS_OP                  shift, and go to state 16
+    MINUS_OP                 shift, and go to state 17
+    LPAREN                   shift, and go to state 18
+
+    expression           go to state 80
+    logical_or_expr      go to state 36
+    logical_and_expr     go to state 37
+    relational_expr      go to state 38
+    additive_expr        go to state 39
+    multiplicative_expr  go to state 40
+    unary_expr           go to state 41
+    postfix_expr         go to state 42
+    primary_expr         go to state 43
+
+
+State 46
+
+   49 declaration: STRING_TOKEN IDENTIFIER •
+   50            | STRING_TOKEN IDENTIFIER • ASSIGN_OP expression
+
+    ASSIGN_OP  shift, and go to state 81
+
+    $default  reduce using rule 49 (declaration)
+
+
+State 47
+
+   45 declaration: INTEGER_TOKEN IDENTIFIER •
+   46            | INTEGER_TOKEN IDENTIFIER • ASSIGN_OP expression
+
+    ASSIGN_OP  shift, and go to state 82
+
+    $default  reduce using rule 45 (declaration)
+
+
+State 48
+
+   47 declaration: FLOAT_TOKEN IDENTIFIER •
+   48            | FLOAT_TOKEN IDENTIFIER • ASSIGN_OP expression
+
+    ASSIGN_OP  shift, and go to state 83
+
+    $default  reduce using rule 47 (declaration)
+
+
+State 49
+
+   36 if_statement: IF_TOKEN LPAREN • expression RPAREN LBRACE statement_list RBRACE
+   37             | IF_TOKEN LPAREN • expression RPAREN LBRACE statement_list RBRACE ELSE_TOKEN LBRACE statement_list RBRACE
+
+    INTEGER_CONSTANT         shift, and go to state 2
+    FLOATING_POINT_CONSTANT  shift, and go to state 3
+    IDENTIFIER               shift, and go to state 52
+    STRING_CONSTANT          shift, and go to state 6
+    NOT_TOKEN                shift, and go to state 15
+    PLUS_OP                  shift, and go to state 16
+    MINUS_OP                 shift, and go to state 17
+    LPAREN                   shift, and go to state 18
+
+    expression           go to state 84
+    logical_or_expr      go to state 36
+    logical_and_expr     go to state 37
+    relational_expr      go to state 38
+    additive_expr        go to state 39
+    multiplicative_expr  go to state 40
+    unary_expr           go to state 41
+    postfix_expr         go to state 42
+    primary_expr         go to state 43
+
+
+State 50
+
+   39 read_statement: READ_TOKEN LPAREN • IDENTIFIER RPAREN SEMICOLON
+
+    IDENTIFIER  shift, and go to state 85
+
+
+State 51
+
+    7 class_def: CLASS_TOKEN IDENTIFIER • LBRACE class_body RBRACE
+
+    LBRACE  shift, and go to state 86
+
+
+State 52
+
+   80 primary_expr: IDENTIFIER •
+
+    $default  reduce using rule 80 (primary_expr)
+
+
+State 53
+
+   42 return_statement: RETURN_TOKEN SEMICOLON •
+
+    $default  reduce using rule 42 (return_statement)
+
+
+State 54
+
+   41 return_statement: RETURN_TOKEN expression • SEMICOLON
+
+    SEMICOLON  shift, and go to state 87
+
+
+State 55
+
+   38 while_statement: WHILE_TOKEN LPAREN • expression RPAREN LBRACE statement_list RBRACE
+
+    INTEGER_CONSTANT         shift, and go to state 2
+    FLOATING_POINT_CONSTANT  shift, and go to state 3
+    IDENTIFIER               shift, and go to state 52
+    STRING_CONSTANT          shift, and go to state 6
+    NOT_TOKEN                shift, and go to state 15
+    PLUS_OP                  shift, and go to state 16
+    MINUS_OP                 shift, and go to state 17
+    LPAREN                   shift, and go to state 18
+
+    expression           go to state 88
+    logical_or_expr      go to state 36
+    logical_and_expr     go to state 37
+    relational_expr      go to state 38
+    additive_expr        go to state 39
+    multiplicative_expr  go to state 40
+    unary_expr           go to state 41
+    postfix_expr         go to state 42
+    primary_expr         go to state 43
+
+
+State 56
+
+   40 write_statement: WRITE_TOKEN LPAREN • expression RPAREN SEMICOLON
+
+    INTEGER_CONSTANT         shift, and go to state 2
+    FLOATING_POINT_CONSTANT  shift, and go to state 3
+    IDENTIFIER               shift, and go to state 52
+    STRING_CONSTANT          shift, and go to state 6
+    NOT_TOKEN                shift, and go to state 15
+    PLUS_OP                  shift, and go to state 16
+    MINUS_OP                 shift, and go to state 17
+    LPAREN                   shift, and go to state 18
+
+    expression           go to state 89
+    logical_or_expr      go to state 36
+    logical_and_expr     go to state 37
+    relational_expr      go to state 38
+    additive_expr        go to state 39
+    multiplicative_expr  go to state 40
+    unary_expr           go to state 41
+    postfix_expr         go to state 42
+    primary_expr         go to state 43
+
+
+State 57
+
+   75 unary_expr: NOT_TOKEN unary_expr •
+
+    $default  reduce using rule 75 (unary_expr)
+
+
+State 58
+
+   74 unary_expr: PLUS_OP unary_expr •
+
+    $default  reduce using rule 74 (unary_expr)
+
+
+State 59
+
+   73 unary_expr: MINUS_OP unary_expr •
+
+    $default  reduce using rule 73 (unary_expr)
+
+
+State 60
+
+   81 primary_expr: LPAREN expression • RPAREN
+
+    RPAREN  shift, and go to state 90
+
+
+State 61
+
+    0 $accept: program $end •
+
+    $default  accept
+
+
+State 62
+
+    4 program_elements: program_element program_elements •
+
+    $default  reduce using rule 4 (program_elements)
+
+
+State 63
+
+   34 declaration_statement: declaration SEMICOLON •
+
+    $default  reduce using rule 34 (declaration_statement)
+
+
+State 64
+
+   43 expression_statement: expression SEMICOLON •
+
+    $default  reduce using rule 43 (expression_statement)
+
+
+State 65
+
+   53 logical_or_expr: logical_or_expr OR_TOKEN • logical_and_expr
+
+    INTEGER_CONSTANT         shift, and go to state 2
+    FLOATING_POINT_CONSTANT  shift, and go to state 3
+    IDENTIFIER               shift, and go to state 52
+    STRING_CONSTANT          shift, and go to state 6
+    NOT_TOKEN                shift, and go to state 15
+    PLUS_OP                  shift, and go to state 16
+    MINUS_OP                 shift, and go to state 17
+    LPAREN                   shift, and go to state 18
+
+    logical_and_expr     go to state 91
+    relational_expr      go to state 38
+    additive_expr        go to state 39
+    multiplicative_expr  go to state 40
+    unary_expr           go to state 41
+    postfix_expr         go to state 42
+    primary_expr         go to state 43
+
+
+State 66
+
+   55 logical_and_expr: logical_and_expr AND_TOKEN • relational_expr
+
+    INTEGER_CONSTANT         shift, and go to state 2
+    FLOATING_POINT_CONSTANT  shift, and go to state 3
+    IDENTIFIER               shift, and go to state 52
+    STRING_CONSTANT          shift, and go to state 6
+    NOT_TOKEN                shift, and go to state 15
+    PLUS_OP                  shift, and go to state 16
+    MINUS_OP                 shift, and go to state 17
+    LPAREN                   shift, and go to state 18
+
+    relational_expr      go to state 92
+    additive_expr        go to state 39
+    multiplicative_expr  go to state 40
+    unary_expr           go to state 41
+    postfix_expr         go to state 42
+    primary_expr         go to state 43
+
+
+State 67
+
+   58 relop: EQ_OP •
+
+    $default  reduce using rule 58 (relop)
+
+
+State 68
+
+   59 relop: NE_OP •
+
+    $default  reduce using rule 59 (relop)
+
+
+State 69
+
+   60 relop: LE_OP •
+
+    $default  reduce using rule 60 (relop)
+
+
+State 70
+
+   61 relop: GE_OP •
+
+    $default  reduce using rule 61 (relop)
+
+
+State 71
+
+   62 relop: LT_OP •
+
+    $default  reduce using rule 62 (relop)
+
+
+State 72
+
+   63 relop: GT_OP •
+
+    $default  reduce using rule 63 (relop)
+
+
+State 73
+
+   57 relational_expr: relational_expr relop • additive_expr
+
+    INTEGER_CONSTANT         shift, and go to state 2
+    FLOATING_POINT_CONSTANT  shift, and go to state 3
+    IDENTIFIER               shift, and go to state 52
+    STRING_CONSTANT          shift, and go to state 6
+    NOT_TOKEN                shift, and go to state 15
+    PLUS_OP                  shift, and go to state 16
+    MINUS_OP                 shift, and go to state 17
+    LPAREN                   shift, and go to state 18
+
+    additive_expr        go to state 93
+    multiplicative_expr  go to state 40
+    unary_expr           go to state 41
+    postfix_expr         go to state 42
+    primary_expr         go to state 43
+
+
+State 74
+
+   66 addop: PLUS_OP •
+
+    $default  reduce using rule 66 (addop)
+
+
+State 75
+
+   67 addop: MINUS_OP •
+
+    $default  reduce using rule 67 (addop)
+
+
+State 76
+
+   65 additive_expr: additive_expr addop • multiplicative_expr
+
+    INTEGER_CONSTANT         shift, and go to state 2
+    FLOATING_POINT_CONSTANT  shift, and go to state 3
+    IDENTIFIER               shift, and go to state 52
+    STRING_CONSTANT          shift, and go to state 6
+    NOT_TOKEN                shift, and go to state 15
+    PLUS_OP                  shift, and go to state 16
+    MINUS_OP                 shift, and go to state 17
+    LPAREN                   shift, and go to state 18
+
+    multiplicative_expr  go to state 94
+    unary_expr           go to state 41
+    postfix_expr         go to state 42
+    primary_expr         go to state 43
+
+
+State 77
+
+   70 mulop: MUL_OP •
+
+    $default  reduce using rule 70 (mulop)
+
+
+State 78
+
+   71 mulop: DIV_OP •
+
+    $default  reduce using rule 71 (mulop)
+
+
+State 79
+
+   69 multiplicative_expr: multiplicative_expr mulop • unary_expr
+
+    INTEGER_CONSTANT         shift, and go to state 2
+    FLOATING_POINT_CONSTANT  shift, and go to state 3
+    IDENTIFIER               shift, and go to state 52
+    STRING_CONSTANT          shift, and go to state 6
+    NOT_TOKEN                shift, and go to state 15
+    PLUS_OP                  shift, and go to state 16
+    MINUS_OP                 shift, and go to state 17
+    LPAREN                   shift, and go to state 18
+
+    unary_expr    go to state 95
+    postfix_expr  go to state 42
+    primary_expr  go to state 43
+
+
+State 80
+
+   35 assignment_statement: IDENTIFIER ASSIGN_OP expression • SEMICOLON
+
+    SEMICOLON  shift, and go to state 96
+
+
+State 81
+
+   50 declaration: STRING_TOKEN IDENTIFIER ASSIGN_OP • expression
+
+    INTEGER_CONSTANT         shift, and go to state 2
+    FLOATING_POINT_CONSTANT  shift, and go to state 3
+    IDENTIFIER               shift, and go to state 52
+    STRING_CONSTANT          shift, and go to state 6
+    NOT_TOKEN                shift, and go to state 15
+    PLUS_OP                  shift, and go to state 16
+    MINUS_OP                 shift, and go to state 17
+    LPAREN                   shift, and go to state 18
+
+    expression           go to state 97
+    logical_or_expr      go to state 36
+    logical_and_expr     go to state 37
+    relational_expr      go to state 38
+    additive_expr        go to state 39
+    multiplicative_expr  go to state 40
+    unary_expr           go to state 41
+    postfix_expr         go to state 42
+    primary_expr         go to state 43
+
+
+State 82
+
+   46 declaration: INTEGER_TOKEN IDENTIFIER ASSIGN_OP • expression
+
+    INTEGER_CONSTANT         shift, and go to state 2
+    FLOATING_POINT_CONSTANT  shift, and go to state 3
+    IDENTIFIER               shift, and go to state 52
+    STRING_CONSTANT          shift, and go to state 6
+    NOT_TOKEN                shift, and go to state 15
+    PLUS_OP                  shift, and go to state 16
+    MINUS_OP                 shift, and go to state 17
+    LPAREN                   shift, and go to state 18
+
+    expression           go to state 98
+    logical_or_expr      go to state 36
+    logical_and_expr     go to state 37
+    relational_expr      go to state 38
+    additive_expr        go to state 39
+    multiplicative_expr  go to state 40
+    unary_expr           go to state 41
+    postfix_expr         go to state 42
+    primary_expr         go to state 43
+
+
+State 83
+
+   48 declaration: FLOAT_TOKEN IDENTIFIER ASSIGN_OP • expression
+
+    INTEGER_CONSTANT         shift, and go to state 2
+    FLOATING_POINT_CONSTANT  shift, and go to state 3
+    IDENTIFIER               shift, and go to state 52
+    STRING_CONSTANT          shift, and go to state 6
+    NOT_TOKEN                shift, and go to state 15
+    PLUS_OP                  shift, and go to state 16
+    MINUS_OP                 shift, and go to state 17
+    LPAREN                   shift, and go to state 18
+
+    expression           go to state 99
+    logical_or_expr      go to state 36
+    logical_and_expr     go to state 37
+    relational_expr      go to state 38
+    additive_expr        go to state 39
+    multiplicative_expr  go to state 40
+    unary_expr           go to state 41
+    postfix_expr         go to state 42
+    primary_expr         go to state 43
+
+
+State 84
+
+   36 if_statement: IF_TOKEN LPAREN expression • RPAREN LBRACE statement_list RBRACE
+   37             | IF_TOKEN LPAREN expression • RPAREN LBRACE statement_list RBRACE ELSE_TOKEN LBRACE statement_list RBRACE
+
+    RPAREN  shift, and go to state 100
+
+
+State 85
+
+   39 read_statement: READ_TOKEN LPAREN IDENTIFIER • RPAREN SEMICOLON
+
+    RPAREN  shift, and go to state 101
+
+
+State 86
+
+    7 class_def: CLASS_TOKEN IDENTIFIER LBRACE • class_body RBRACE
+
+    STRING_TOKEN   shift, and go to state 102
+    INTEGER_TOKEN  shift, and go to state 103
+    FLOAT_TOKEN    shift, and go to state 104
+    FUNC_TOKEN     shift, and go to state 105
+
+    $default  reduce using rule 8 (class_body)
+
+    class_body             go to state 106
+    class_member           go to state 107
+    attribute_declaration  go to state 108
+    method_definition      go to state 109
+
+
+State 87
+
+   41 return_statement: RETURN_TOKEN expression SEMICOLON •
+
+    $default  reduce using rule 41 (return_statement)
+
+
+State 88
+
+   38 while_statement: WHILE_TOKEN LPAREN expression • RPAREN LBRACE statement_list RBRACE
+
+    RPAREN  shift, and go to state 110
+
+
+State 89
+
+   40 write_statement: WRITE_TOKEN LPAREN expression • RPAREN SEMICOLON
+
+    RPAREN  shift, and go to state 111
+
+
+State 90
+
+   81 primary_expr: LPAREN expression RPAREN •
+
+    $default  reduce using rule 81 (primary_expr)
+
+
+State 91
+
+   53 logical_or_expr: logical_or_expr OR_TOKEN logical_and_expr •
+   55 logical_and_expr: logical_and_expr • AND_TOKEN relational_expr
+
+    AND_TOKEN  shift, and go to state 66
+
+    $default  reduce using rule 53 (logical_or_expr)
+
+
+State 92
+
+   55 logical_and_expr: logical_and_expr AND_TOKEN relational_expr •
+   57 relational_expr: relational_expr • relop additive_expr
+
+    EQ_OP  shift, and go to state 67
+    NE_OP  shift, and go to state 68
+    LE_OP  shift, and go to state 69
+    GE_OP  shift, and go to state 70
+    LT_OP  shift, and go to state 71
+    GT_OP  shift, and go to state 72
+
+    $default  reduce using rule 55 (logical_and_expr)
+
+    relop  go to state 73
+
+
+State 93
+
+   57 relational_expr: relational_expr relop additive_expr •
+   65 additive_expr: additive_expr • addop multiplicative_expr
+
+    PLUS_OP   shift, and go to state 74
+    MINUS_OP  shift, and go to state 75
+
+    $default  reduce using rule 57 (relational_expr)
+
+    addop  go to state 76
+
+
+State 94
+
+   65 additive_expr: additive_expr addop multiplicative_expr •
+   69 multiplicative_expr: multiplicative_expr • mulop unary_expr
+
+    MUL_OP  shift, and go to state 77
+    DIV_OP  shift, and go to state 78
+
+    $default  reduce using rule 65 (additive_expr)
+
+    mulop  go to state 79
+
+
+State 95
+
+   69 multiplicative_expr: multiplicative_expr mulop unary_expr •
+
+    $default  reduce using rule 69 (multiplicative_expr)
+
+
+State 96
+
+   35 assignment_statement: IDENTIFIER ASSIGN_OP expression SEMICOLON •
+
+    $default  reduce using rule 35 (assignment_statement)
+
+
+State 97
+
+   50 declaration: STRING_TOKEN IDENTIFIER ASSIGN_OP expression •
+
+    $default  reduce using rule 50 (declaration)
+
+
+State 98
+
+   46 declaration: INTEGER_TOKEN IDENTIFIER ASSIGN_OP expression •
+
+    $default  reduce using rule 46 (declaration)
+
+
+State 99
+
+   48 declaration: FLOAT_TOKEN IDENTIFIER ASSIGN_OP expression •
+
+    $default  reduce using rule 48 (declaration)
+
+
+State 100
+
+   36 if_statement: IF_TOKEN LPAREN expression RPAREN • LBRACE statement_list RBRACE
+   37             | IF_TOKEN LPAREN expression RPAREN • LBRACE statement_list RBRACE ELSE_TOKEN LBRACE statement_list RBRACE
+
+    LBRACE  shift, and go to state 112
+
+
+State 101
+
+   39 read_statement: READ_TOKEN LPAREN IDENTIFIER RPAREN • SEMICOLON
+
+    SEMICOLON  shift, and go to state 113
+
+
+State 102
+
+   14 attribute_declaration: STRING_TOKEN • IDENTIFIER
+
+    IDENTIFIER  shift, and go to state 114
+
+
+State 103
+
+   12 attribute_declaration: INTEGER_TOKEN • IDENTIFIER
+
+    IDENTIFIER  shift, and go to state 115
+
+
+State 104
+
+   13 attribute_declaration: FLOAT_TOKEN • IDENTIFIER
+
+    IDENTIFIER  shift, and go to state 116
+
+
+State 105
+
+   15 method_definition: FUNC_TOKEN • IDENTIFIER LPAREN parameter_list RPAREN LBRACE statement_list RBRACE
+
+    IDENTIFIER  shift, and go to state 117
+
+
+State 106
+
+    7 class_def: CLASS_TOKEN IDENTIFIER LBRACE class_body • RBRACE
+
+    RBRACE  shift, and go to state 118
+
+
+State 107
+
+    9 class_body: class_member • class_body
+
+    STRING_TOKEN   shift, and go to state 102
+    INTEGER_TOKEN  shift, and go to state 103
+    FLOAT_TOKEN    shift, and go to state 104
+    FUNC_TOKEN     shift, and go to state 105
+
+    $default  reduce using rule 8 (class_body)
+
+    class_body             go to state 119
+    class_member           go to state 107
+    attribute_declaration  go to state 108
+    method_definition      go to state 109
+
+
+State 108
+
+   10 class_member: attribute_declaration • SEMICOLON
+
+    SEMICOLON  shift, and go to state 120
+
+
+State 109
+
+   11 class_member: method_definition •
+
+    $default  reduce using rule 11 (class_member)
+
+
+State 110
+
+   38 while_statement: WHILE_TOKEN LPAREN expression RPAREN • LBRACE statement_list RBRACE
+
+    LBRACE  shift, and go to state 121
+
+
+State 111
+
+   40 write_statement: WRITE_TOKEN LPAREN expression RPAREN • SEMICOLON
+
+    SEMICOLON  shift, and go to state 122
+
+
+State 112
+
+   36 if_statement: IF_TOKEN LPAREN expression RPAREN LBRACE • statement_list RBRACE
+   37             | IF_TOKEN LPAREN expression RPAREN LBRACE • statement_list RBRACE ELSE_TOKEN LBRACE statement_list RBRACE
+
+    error                    shift, and go to state 1
+    INTEGER_CONSTANT         shift, and go to state 2
+    FLOATING_POINT_CONSTANT  shift, and go to state 3
+    IDENTIFIER               shift, and go to state 4
+    STRING_TOKEN             shift, and go to state 5
+    STRING_CONSTANT          shift, and go to state 6
+    INTEGER_TOKEN            shift, and go to state 7
+    FLOAT_TOKEN              shift, and go to state 8
+    IF_TOKEN                 shift, and go to state 9
+    READ_TOKEN               shift, and go to state 10
+    RETURN_TOKEN             shift, and go to state 12
+    WHILE_TOKEN              shift, and go to state 13
+    WRITE_TOKEN              shift, and go to state 14
+    NOT_TOKEN                shift, and go to state 15
+    PLUS_OP                  shift, and go to state 16
+    MINUS_OP                 shift, and go to state 17
+    LPAREN                   shift, and go to state 18
+    SEMICOLON                shift, and go to state 19
+
+    RBRACE  reduce using rule 22 (statement_list)
+
+    statement_list         go to state 123
+    statement              go to state 124
+    declaration_statement  go to state 25
+    assignment_statement   go to state 26
+    if_statement           go to state 27
+    while_statement        go to state 28
+    read_statement         go to state 29
+    write_statement        go to state 30
+    return_statement       go to state 31
+    expression_statement   go to state 32
+    empty_statement        go to state 33
+    declaration            go to state 34
+    expression             go to state 35
+    logical_or_expr        go to state 36
+    logical_and_expr       go to state 37
+    relational_expr        go to state 38
+    additive_expr          go to state 39
+    multiplicative_expr    go to state 40
+    unary_expr             go to state 41
+    postfix_expr           go to state 42
+    primary_expr           go to state 43
+
+
+State 113
+
+   39 read_statement: READ_TOKEN LPAREN IDENTIFIER RPAREN SEMICOLON •
+
+    $default  reduce using rule 39 (read_statement)
+
+
+State 114
+
+   14 attribute_declaration: STRING_TOKEN IDENTIFIER •
+
+    $default  reduce using rule 14 (attribute_declaration)
+
+
+State 115
+
+   12 attribute_declaration: INTEGER_TOKEN IDENTIFIER •
+
+    $default  reduce using rule 12 (attribute_declaration)
+
+
+State 116
+
+   13 attribute_declaration: FLOAT_TOKEN IDENTIFIER •
+
+    $default  reduce using rule 13 (attribute_declaration)
+
+
+State 117
+
+   15 method_definition: FUNC_TOKEN IDENTIFIER • LPAREN parameter_list RPAREN LBRACE statement_list RBRACE
+
+    LPAREN  shift, and go to state 125
+
+
+State 118
+
+    7 class_def: CLASS_TOKEN IDENTIFIER LBRACE class_body RBRACE •
+
+    $default  reduce using rule 7 (class_def)
+
+
+State 119
+
+    9 class_body: class_member class_body •
+
+    $default  reduce using rule 9 (class_body)
+
+
+State 120
+
+   10 class_member: attribute_declaration SEMICOLON •
+
+    $default  reduce using rule 10 (class_member)
+
+
+State 121
+
+   38 while_statement: WHILE_TOKEN LPAREN expression RPAREN LBRACE • statement_list RBRACE
+
+    error                    shift, and go to state 1
+    INTEGER_CONSTANT         shift, and go to state 2
+    FLOATING_POINT_CONSTANT  shift, and go to state 3
+    IDENTIFIER               shift, and go to state 4
+    STRING_TOKEN             shift, and go to state 5
+    STRING_CONSTANT          shift, and go to state 6
+    INTEGER_TOKEN            shift, and go to state 7
+    FLOAT_TOKEN              shift, and go to state 8
+    IF_TOKEN                 shift, and go to state 9
+    READ_TOKEN               shift, and go to state 10
+    RETURN_TOKEN             shift, and go to state 12
+    WHILE_TOKEN              shift, and go to state 13
+    WRITE_TOKEN              shift, and go to state 14
+    NOT_TOKEN                shift, and go to state 15
+    PLUS_OP                  shift, and go to state 16
+    MINUS_OP                 shift, and go to state 17
+    LPAREN                   shift, and go to state 18
+    SEMICOLON                shift, and go to state 19
+
+    RBRACE  reduce using rule 22 (statement_list)
+
+    statement_list         go to state 126
+    statement              go to state 124
+    declaration_statement  go to state 25
+    assignment_statement   go to state 26
+    if_statement           go to state 27
+    while_statement        go to state 28
+    read_statement         go to state 29
+    write_statement        go to state 30
+    return_statement       go to state 31
+    expression_statement   go to state 32
+    empty_statement        go to state 33
+    declaration            go to state 34
+    expression             go to state 35
+    logical_or_expr        go to state 36
+    logical_and_expr       go to state 37
+    relational_expr        go to state 38
+    additive_expr          go to state 39
+    multiplicative_expr    go to state 40
+    unary_expr             go to state 41
+    postfix_expr           go to state 42
+    primary_expr           go to state 43
+
+
+State 122
+
+   40 write_statement: WRITE_TOKEN LPAREN expression RPAREN SEMICOLON •
+
+    $default  reduce using rule 40 (write_statement)
+
+
+State 123
+
+   36 if_statement: IF_TOKEN LPAREN expression RPAREN LBRACE statement_list • RBRACE
+   37             | IF_TOKEN LPAREN expression RPAREN LBRACE statement_list • RBRACE ELSE_TOKEN LBRACE statement_list RBRACE
+
+    RBRACE  shift, and go to state 127
+
+
+State 124
+
+   23 statement_list: statement • statement_list
+
+    error                    shift, and go to state 1
+    INTEGER_CONSTANT         shift, and go to state 2
+    FLOATING_POINT_CONSTANT  shift, and go to state 3
+    IDENTIFIER               shift, and go to state 4
+    STRING_TOKEN             shift, and go to state 5
+    STRING_CONSTANT          shift, and go to state 6
+    INTEGER_TOKEN            shift, and go to state 7
+    FLOAT_TOKEN              shift, and go to state 8
+    IF_TOKEN                 shift, and go to state 9
+    READ_TOKEN               shift, and go to state 10
+    RETURN_TOKEN             shift, and go to state 12
+    WHILE_TOKEN              shift, and go to state 13
+    WRITE_TOKEN              shift, and go to state 14
+    NOT_TOKEN                shift, and go to state 15
+    PLUS_OP                  shift, and go to state 16
+    MINUS_OP                 shift, and go to state 17
+    LPAREN                   shift, and go to state 18
+    SEMICOLON                shift, and go to state 19
+
+    RBRACE  reduce using rule 22 (statement_list)
+
+    statement_list         go to state 128
+    statement              go to state 124
+    declaration_statement  go to state 25
+    assignment_statement   go to state 26
+    if_statement           go to state 27
+    while_statement        go to state 28
+    read_statement         go to state 29
+    write_statement        go to state 30
+    return_statement       go to state 31
+    expression_statement   go to state 32
+    empty_statement        go to state 33
+    declaration            go to state 34
+    expression             go to state 35
+    logical_or_expr        go to state 36
+    logical_and_expr       go to state 37
+    relational_expr        go to state 38
+    additive_expr          go to state 39
+    multiplicative_expr    go to state 40
+    unary_expr             go to state 41
+    postfix_expr           go to state 42
+    primary_expr           go to state 43
+
+
+State 125
+
+   15 method_definition: FUNC_TOKEN IDENTIFIER LPAREN • parameter_list RPAREN LBRACE statement_list RBRACE
+
+    STRING_TOKEN   shift, and go to state 129
+    INTEGER_TOKEN  shift, and go to state 130
+    FLOAT_TOKEN    shift, and go to state 131
+
+    $default  reduce using rule 16 (parameter_list)
+
+    parameter_list  go to state 132
+    parameter       go to state 133
+
+
+State 126
+
+   38 while_statement: WHILE_TOKEN LPAREN expression RPAREN LBRACE statement_list • RBRACE
+
+    RBRACE  shift, and go to state 134
+
+
+State 127
+
+   36 if_statement: IF_TOKEN LPAREN expression RPAREN LBRACE statement_list RBRACE •
+   37             | IF_TOKEN LPAREN expression RPAREN LBRACE statement_list RBRACE • ELSE_TOKEN LBRACE statement_list RBRACE
+
+    ELSE_TOKEN  shift, and go to state 135
+
+    $default  reduce using rule 36 (if_statement)
+
+
+State 128
+
+   23 statement_list: statement statement_list •
+
+    $default  reduce using rule 23 (statement_list)
+
+
+State 129
+
+   21 parameter: STRING_TOKEN • IDENTIFIER
+
+    IDENTIFIER  shift, and go to state 136
+
+
+State 130
+
+   19 parameter: INTEGER_TOKEN • IDENTIFIER
+
+    IDENTIFIER  shift, and go to state 137
+
+
+State 131
+
+   20 parameter: FLOAT_TOKEN • IDENTIFIER
+
+    IDENTIFIER  shift, and go to state 138
+
+
+State 132
+
+   15 method_definition: FUNC_TOKEN IDENTIFIER LPAREN parameter_list • RPAREN LBRACE statement_list RBRACE
+
+    RPAREN  shift, and go to state 139
+
+
+State 133
+
+   17 parameter_list: parameter •
+   18               | parameter • COMMA parameter_list
+
+    COMMA  shift, and go to state 140
+
+    $default  reduce using rule 17 (parameter_list)
+
+
+State 134
+
+   38 while_statement: WHILE_TOKEN LPAREN expression RPAREN LBRACE statement_list RBRACE •
+
+    $default  reduce using rule 38 (while_statement)
+
+
+State 135
+
+   37 if_statement: IF_TOKEN LPAREN expression RPAREN LBRACE statement_list RBRACE ELSE_TOKEN • LBRACE statement_list RBRACE
+
+    LBRACE  shift, and go to state 141
+
+
+State 136
+
+   21 parameter: STRING_TOKEN IDENTIFIER •
+
+    $default  reduce using rule 21 (parameter)
+
+
+State 137
+
+   19 parameter: INTEGER_TOKEN IDENTIFIER •
+
+    $default  reduce using rule 19 (parameter)
+
+
+State 138
+
+   20 parameter: FLOAT_TOKEN IDENTIFIER •
+
+    $default  reduce using rule 20 (parameter)
+
+
+State 139
+
+   15 method_definition: FUNC_TOKEN IDENTIFIER LPAREN parameter_list RPAREN • LBRACE statement_list RBRACE
+
+    LBRACE  shift, and go to state 142
+
+
+State 140
+
+   18 parameter_list: parameter COMMA • parameter_list
+
+    STRING_TOKEN   shift, and go to state 129
+    INTEGER_TOKEN  shift, and go to state 130
+    FLOAT_TOKEN    shift, and go to state 131
+
+    $default  reduce using rule 16 (parameter_list)
+
+    parameter_list  go to state 143
+    parameter       go to state 133
+
+
+State 141
+
+   37 if_statement: IF_TOKEN LPAREN expression RPAREN LBRACE statement_list RBRACE ELSE_TOKEN LBRACE • statement_list RBRACE
+
+    error                    shift, and go to state 1
+    INTEGER_CONSTANT         shift, and go to state 2
+    FLOATING_POINT_CONSTANT  shift, and go to state 3
+    IDENTIFIER               shift, and go to state 4
+    STRING_TOKEN             shift, and go to state 5
+    STRING_CONSTANT          shift, and go to state 6
+    INTEGER_TOKEN            shift, and go to state 7
+    FLOAT_TOKEN              shift, and go to state 8
+    IF_TOKEN                 shift, and go to state 9
+    READ_TOKEN               shift, and go to state 10
+    RETURN_TOKEN             shift, and go to state 12
+    WHILE_TOKEN              shift, and go to state 13
+    WRITE_TOKEN              shift, and go to state 14
+    NOT_TOKEN                shift, and go to state 15
+    PLUS_OP                  shift, and go to state 16
+    MINUS_OP                 shift, and go to state 17
+    LPAREN                   shift, and go to state 18
+    SEMICOLON                shift, and go to state 19
+
+    RBRACE  reduce using rule 22 (statement_list)
+
+    statement_list         go to state 144
+    statement              go to state 124
+    declaration_statement  go to state 25
+    assignment_statement   go to state 26
+    if_statement           go to state 27
+    while_statement        go to state 28
+    read_statement         go to state 29
+    write_statement        go to state 30
+    return_statement       go to state 31
+    expression_statement   go to state 32
+    empty_statement        go to state 33
+    declaration            go to state 34
+    expression             go to state 35
+    logical_or_expr        go to state 36
+    logical_and_expr       go to state 37
+    relational_expr        go to state 38
+    additive_expr          go to state 39
+    multiplicative_expr    go to state 40
+    unary_expr             go to state 41
+    postfix_expr           go to state 42
+    primary_expr           go to state 43
+
+
+State 142
+
+   15 method_definition: FUNC_TOKEN IDENTIFIER LPAREN parameter_list RPAREN LBRACE • statement_list RBRACE
+
+    error                    shift, and go to state 1
+    INTEGER_CONSTANT         shift, and go to state 2
+    FLOATING_POINT_CONSTANT  shift, and go to state 3
+    IDENTIFIER               shift, and go to state 4
+    STRING_TOKEN             shift, and go to state 5
+    STRING_CONSTANT          shift, and go to state 6
+    INTEGER_TOKEN            shift, and go to state 7
+    FLOAT_TOKEN              shift, and go to state 8
+    IF_TOKEN                 shift, and go to state 9
+    READ_TOKEN               shift, and go to state 10
+    RETURN_TOKEN             shift, and go to state 12
+    WHILE_TOKEN              shift, and go to state 13
+    WRITE_TOKEN              shift, and go to state 14
+    NOT_TOKEN                shift, and go to state 15
+    PLUS_OP                  shift, and go to state 16
+    MINUS_OP                 shift, and go to state 17
+    LPAREN                   shift, and go to state 18
+    SEMICOLON                shift, and go to state 19
+
+    RBRACE  reduce using rule 22 (statement_list)
+
+    statement_list         go to state 145
+    statement              go to state 124
+    declaration_statement  go to state 25
+    assignment_statement   go to state 26
+    if_statement           go to state 27
+    while_statement        go to state 28
+    read_statement         go to state 29
+    write_statement        go to state 30
+    return_statement       go to state 31
+    expression_statement   go to state 32
+    empty_statement        go to state 33
+    declaration            go to state 34
+    expression             go to state 35
+    logical_or_expr        go to state 36
+    logical_and_expr       go to state 37
+    relational_expr        go to state 38
+    additive_expr          go to state 39
+    multiplicative_expr    go to state 40
+    unary_expr             go to state 41
+    postfix_expr           go to state 42
+    primary_expr           go to state 43
+
+
+State 143
+
+   18 parameter_list: parameter COMMA parameter_list •
+
+    $default  reduce using rule 18 (parameter_list)
+
+
+State 144
+
+   37 if_statement: IF_TOKEN LPAREN expression RPAREN LBRACE statement_list RBRACE ELSE_TOKEN LBRACE statement_list • RBRACE
+
+    RBRACE  shift, and go to state 146
+
+
+State 145
+
+   15 method_definition: FUNC_TOKEN IDENTIFIER LPAREN parameter_list RPAREN LBRACE statement_list • RBRACE
+
+    RBRACE  shift, and go to state 147
+
+
+State 146
+
+   37 if_statement: IF_TOKEN LPAREN expression RPAREN LBRACE statement_list RBRACE ELSE_TOKEN LBRACE statement_list RBRACE •
+
+    $default  reduce using rule 37 (if_statement)
+
+
+State 147
+
+   15 method_definition: FUNC_TOKEN IDENTIFIER LPAREN parameter_list RPAREN LBRACE statement_list RBRACE •
+
+    $default  reduce using rule 15 (method_definition)

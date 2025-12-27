@@ -1,0 +1,11 @@
+class Calculator {
+    integer value;
+    
+    func setValue(integer v) {
+        value := v;
+    }
+    
+    func getValue() {
+        return value;
+    }
+}

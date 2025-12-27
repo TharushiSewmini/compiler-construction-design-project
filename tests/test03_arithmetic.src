@@ -1,0 +1,7 @@
+integer x;
+integer y;
+integer sum;
+x := 10;
+y := 20;
+sum := x + y;
+write(sum);

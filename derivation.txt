@@ -1,0 +1,15 @@
+primary_expr -> FLOATING_POINT_CONSTANT
+postfix_expr -> primary_expr
+unary_expr -> postfix_expr
+multiplicative_expr -> unary_expr
+additive_expr -> multiplicative_expr
+relational_expr -> additive_expr
+logical_and_expr -> relational_expr
+logical_or_expr -> logical_and_expr
+expression -> logical_or_expr
+declaration -> FLOAT_TOKEN IDENTIFIER ASSIGN_OP expression
+declaration_statement -> declaration SEMICOLON
+statement -> declaration_statement
+program_element -> statement
+program_elements -> program_element
+program -> program_elements

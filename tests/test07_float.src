@@ -1,0 +1,7 @@
+float pi;
+float radius;
+float area;
+pi := 3.14;
+radius := 5.0;
+area := pi * radius * radius;
+write(area);

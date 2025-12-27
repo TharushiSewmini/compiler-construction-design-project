@@ -1,0 +1,9 @@
+integer a;
+integer b;
+integer c;
+integer result;
+a := 10;
+b := 20;
+c := 30;
+result := (a + b) * c - 15;
+write(result);

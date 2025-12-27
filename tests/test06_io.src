@@ -1,0 +1,3 @@
+integer num;
+read(num);
+write(num);

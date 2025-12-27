@@ -1,0 +1,9 @@
+integer a;
+integer b;
+integer c;
+a := 5;
+b := 10;
+c := 15;
+write(a);
+write(b);
+write(c);
